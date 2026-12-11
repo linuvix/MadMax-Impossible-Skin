@@ -1,0 +1,1045 @@
+<skin>
+	<!--
+  ####################### Madhouse & StixMax  #############################
+  #                                                                       #
+  #      MadMax Skin         Version 3.0 released        01/03/21         #
+  #                                                                       #
+  #########################################################################
+  -->
+  <!-- MadMax Skin -->
+  <!-- This skin is a Freeware. Everyone can modify and use it in other images -->
+  <!-- !!!!!!! BUT DO NOT REMOVE OR CHANGE THIS DISCLAIMER !!!!!!! -->
+  <!-- Do whatever you want with this skin,but don't tell it's yours, or your idea -->
+  <!--    and leave the credentials in the "About-box" as they are -->
+
+	<!-- Plugin Browser FHD -->
+  <screen name="PluginBrowser" position="0,0" size="1920,1080" title="Plugin browser" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="p800_Template_menu"/>
+    <panel name="nRGYB"/>
+    <widget name="list" position="364,170" size="1190,750" font="Regular;30" itemHeight="75" zPosition="2" scrollbarRadius="5" scrollbarMode="showOnDemand"
+      scrollbarWidth="7" scrollbarSliderForegroundColor="grey" scrollbarSliderBorderColor="grey" scrollbarSliderBorderWidth="1"
+      foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1"/>
+		<eLabel text="Extensions" position="8,803" size="1920,300" font="Regular;150" noWrap="0" backgroundColor="header" transparent="1" foregroundColor="ltbluette" valign="bottom" zPosition="-50" />
+	</screen>
+
+	<screen name="PluginBrowserGrid" position="0,0" size="1920,1080" title="Plugin browser" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="p900_Template"/>
+    <panel name="nRGYB"/>
+    <panel name="M"/>
+		<widget name="description" position="87,185" size="e-150,35" font="Regular;30" transparent="1" zPosition="5" foregroundColor="ltbluette" valign="center"/>
+		<widget source="pluginGrid" render="Listbox" position="150,245" size="1680,660" transparent="1" zPosition="5" itemSpacing="15,15" selectionZoom="10" scrollbarRadius="5" scrollbarMode="showOnDemand" scrollbarWidth="7" scrollbarSliderForegroundColor="white" scrollbarSliderBorderColor="white" backgroundColorSelected="bluette" itemCornerRadius="12" scrollbarSliderBorderWidth="1" listOrientation="grid" moveBackgroundColor="bluette">
+			<convert type="TemplatedMultiContent">
+				{
+					"template": [
+						MultiContentEntryText(pos = (0, 0), size = (300, 165), font=0),
+						MultiContentEntryText(pos = (8, 75), size = (285, 75), font=0, flags = RT_VALIGN_CENTER|RT_HALIGN_CENTER|RT_WRAP, text = 1),
+						MultiContentEntryPixmapAlphaBlend(pos=(75, 15), size=(150, 60), png=3, flags=BT_SCALE)
+					],
+					"fonts": [gFont("Regular", 25),gFont("Regular", 21)],
+					"itemWidth": 300,
+					"itemHeight": 165
+				}
+			</convert>
+		</widget>
+		<eLabel text="Extensions" position="8,803" size="1920,300" font="Regular;150" noWrap="0" backgroundColor="header" transparent="1" foregroundColor="white" valign="bottom" zPosition="-50" />
+		<widget name="quickselect" position="75,120" size="1140,788" backgroundColor="header" foregroundColor="Regular" font="Regular;150" halign="center" transparent="1" valign="center" zPosition="5" />
+	</screen>
+
+  <screen name="PluginBrowserList" position="0,0" size="1920,1080" title="Plugin browser" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="p800_Template_menu"/>
+    <panel name="nRGYB"/>
+    <panel name="M"/>
+		<widget source="pluginList" render="Listbox" position="364,170" size="1190,750" transparent="1" listOrientation="vertical" backgroundColor="header" foregroundColor="white" backgroundColorSelected="bluette" itemCornerRadius="12" foregroundColorSelected="white">
+			<convert type="TemplatedMultiContent">
+				{
+					"template": [
+						MultiContentEntryText(pos = (180, 8), size = (840, 38), font=0, flags = RT_HALIGN_LEFT, text = 1),
+						MultiContentEntryText(pos = (180, 39), size = (840, 29), font=1, flags = RT_HALIGN_LEFT, text = 2),
+						MultiContentEntryPixmapAlphaBlend(pos=(15, 8), size=(150, 60), png=3, flags=BT_SCALE)
+					],
+					"fonts": [gFont("Regular", 27),gFont("Regular", 24)],
+					"itemHeight": 75
+				}
+			</convert>
+		</widget>
+		<eLabel text="Extensions" position="8,803" size="1920,300" font="Regular;150" noWrap="0" backgroundColor="header" transparent="1" foregroundColor="white" valign="bottom" zPosition="-50" />
+		<widget name="quickselect" position="75,120" size="1140,788" backgroundColor="header" foregroundColor="white" font="Regular;150" halign="center" transparent="1" valign="center" zPosition="5" />
+	</screen>
+
+	<screen name="PluginAction" position="0,0" size="1920,1080" title="Downloadable plugins" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="p900_Template"/>
+    <panel name="nRGYB"/>
+		<widget source="plugins" render="Listbox" position="115,165" size="1050,750" zPosition="4" scrollbarRadius="5" scrollbarMode="showOnDemand" backgroundColor="header" foregroundColor="white" backgroundColorSelected="bluette" itemCornerRadius="12" foregroundColorSelected="white" transparent="1">
+			<convert type="TemplatedMultiContent">
+				{
+				"template":
+					[
+					MultiContentEntryPixmapAlphaBlend(pos=(8, 0), size=(90, 75), png=6, flags=BT_SCALE),
+					MultiContentEntryText(pos=(105, 0), size=(870, 75), font=0, flags=RT_VALIGN_CENTER, text=2), # Category
+					MultiContentEntryText(pos=(105, 2), size=(870, 38), font=1, flags=RT_VALIGN_CENTER, text=11), # Name + Version
+					# MultiContentEntryText(pos=(70, 1), size=(430, 25), font=1, flags=RT_VALIGN_CENTER, text=3), Name
+					# MultiContentEntryText(pos=(480, 1), size=(160, 25), font=1, flags=RT_VALIGN_CENTER, text=5), Version
+					MultiContentEntryText(pos=(105, 42), size=(840, 32), font=2, flags=RT_VALIGN_CENTER, text=4, color=0x00b0b0b0), # Description
+					MultiContentEntryPixmapAlphaBlend(pos=(960, 2), size=(72, 72), png=7, flags=BT_SCALE)
+					],
+				"fonts": [gFont("Regular", 38),gFont("Regular", 27),gFont("Regular", 24)],
+				"itemHeight": 75
+				}
+			</convert>
+		</widget>
+		<widget name="description" position="1215,623" size="623,285" font="Regular;30" foregroundColor="ltbluette" halign="center" backgroundColor="header" valign="center" transparent="1" conditional="description"/>
+		<widget source="global.CurrentTime" render="Label" position="1238,180" size="570,45" font="Regular;30" foregroundColor="ltbluette" halign="center" backgroundColor="header" valign="center" transparent="1">
+			<convert type="MetrixHDSTBinfo">FLASHfree</convert>
+		</widget>
+		<widget name="quickselect" position="75,120" size="1140,788" backgroundColor="header" foregroundColor="ltbluette" font="Regular;150" halign="center" transparent="1" valign="center" zPosition="5" />
+	</screen>
+
+	<screen name="PluginDownloadBrowser" position="0,0" size="1920,1080" title="Downloadable plugins" flags="wfNoBorder" backgroundColor="transparent">
+    <panel name="p900_Template"/>
+    <panel name="nRGYB"/>
+		<widget name="list" position="105,150" size="1050,750" zPosition="4" itemHeight="75" font="Regular;30" scrollbarRadius="5" scrollbarMode="showOnDemand" backgroundColor="header" foregroundColor="white" backgroundColorSelected="bluette" itemCornerRadius="12" foregroundColorSelected="white" transparent="1" />
+		<widget name="text" position="1215,623" size="623,285" font="Regular;30" foregroundColor="white" halign="center" backgroundColor="header" valign="center" transparent="1"/>
+		<widget source="global.CurrentTime" render="Label" position="1238,180" size="570,45" font="Regular;30" foregroundColor="white" halign="center" backgroundColor="header" valign="center" transparent="1">
+			<convert type="MetrixHDSTBinfo">FLASHfree</convert>
+		</widget>
+	</screen>
+
+	<!-- ALL OSD 3D Setup -->
+	<screen name="setup_osd3d" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<!--panel name="M"/-->
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="2" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL02" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL EPGEnhanced Setup -->
+	<screen name="setup_epgenhanced" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<!--panel name="M"/-->
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL06" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL SubTitle Setup -->
+	<screen name="setup_subtitlesetup" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="HelpWindow" position="center,753" size="1,1" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="1170,40"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="2" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL10" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL DVDPlayer Setup -->
+	<screen name="setup_dvdplayer" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL11" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL Time Setup -->
+	<screen name="setup_time" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow"  position="1260,720" size="1,1" zPosition="1" alphatest="on" transparent="1" />
+		<!--eLabel name="DEBUG" text="ALL13" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL KeyBoard Setup -->
+	<screen name="setup_keyboard" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<!--panel name="M"/-->
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="2" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL14" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL Recording Setup -->
+	<screen name="setup_recording" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL15" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL TimeShift Setup -->
+	<screen name="setup_timeshift" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<!--panel name="M"/-->
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL16" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL Special Features Setup -->
+	<screen name="setup_specialfeatures" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL17" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- ALL AutoLanguage Setup -->
+	<screen name="setup_autolanguagesetup" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="HelpWindow" position="center,753" size="1,1" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="1170,40"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!--eLabel name="DEBUG" text="ALL22" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<screen name="j00zekBouquets" position="fill" title="j00zekBouquets @j00zek" flags="wfNoBorder">
+		<panel name="p800_Template" />
+		<panel name="nRGYB" />
+		<widget name="config" font="Regular; 28" itemHeight="44" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" position="575,180" size="770,720" scrollbarRadius="5" scrollbarMode="showOnDemand"/>
+    <!--eLabel name="DEBUG" text="EG60" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="GOSconsole" position="fill" title="Command execution..." flags="wfNoBorder">
+		<panel name="p800_Template" />
+		<widget name="text" position="575,183" size="770,720" font="Console;22"/>
+    <!--eLabel name="DEBUG" text="EG61" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="Master" title="" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template"/>
+		<panel name="sRG"/>
+		<widget name="typ" position="575,190" size="130,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="100,40" font="Regular;32" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG62" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="Seto" title="" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template"/>
+		<panel name="sRG"/>
+		<widget name="typ" position="575,190" size="130,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="100,40" font="Regular;32" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG63" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="HSWG" title="" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template"/>
+		<panel name="sRG"/>
+		<widget name="typ" position="575,190" size="130,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="100,40" font="Regular;32" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG64" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="Fk" title="" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template"/>
+		<panel name="sRG"/>
+		<widget name="typ" position="575,190" size="130,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="100,40" font="Regular;32" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG65" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="K80" title="" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template"/>
+		<panel name="sRG"/>
+		<widget name="typ" position="575,190" size="130,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="100,40" font="Regular;32" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG66" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="Ritcher" title="" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template"/>
+		<panel name="sRG"/>
+		<widget name="typ" position="575,190" size="130,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="100,40" font="Regular;32" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG67" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="Djcrash" title="" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template"/>
+		<panel name="sRGYB"/>
+		<widget name="typ" position="575,190" size="130,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="100,40" font="Regular;32" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="typ2" position="330,370" size="100,40" font="Regular;32" foregroundColor="yellow" halign="left" transparent="1" />
+		<widget name="typ3" position="580,370" size="100,40" font="Regular;32" foregroundColor="blue" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats4x" position="330,440" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats20x" position="580,440" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion4x" position="330,480" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion20x" position="580,480" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG68" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<screen name="MasterPicon" title="" position="fill" flags="wfNoBorder">
+		<panel name="p900_Template"/>
+		<panel name="sRG"/>
+		<widget name="typ" position="85,190" size="200,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ0" position="330,190" size="800,40" font="Regular;32" halign="left" transparent="1" />
+		<widget name="typ1" position="580,190" size="100,40" font="Regular;32" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="sats0" position="575,260" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="sats1x" position="330,260" size="190,25" font="Regular;24" foregroundColor="red" halign="left" transparent="1" />
+		<widget name="sats2x" position="580,260" size="290,25" font="Regular;24" foregroundColor="green" halign="left" transparent="1" />
+		<widget name="new0" position="575,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion1x" position="330,300" size="190,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="newVersion2x" position="580,300" size="290,25" font="Regular;24" halign="left" transparent="1" />
+		<widget name="status" position="575,820" size="770,40" font="Regular;30" halign="center" valign="center" transparent="1" />
+    <!--eLabel name="DEBUG" text="EG69" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- ####################################### -->
+	<!-- ########### ATV TEAM PANELS ########### -->
+	<!-- ####################################### -->
+
+	<!-- O-ATV Quick Menu -->
+	<screen name="QuickMenu" position="fill" title="Quick Launch Menu" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="nRGY"/>
+		<widget name="list"    position="379,183"  size="570,700" itemHeight="70" font="Regular; 32" scrollbarMode="showNever" transparent="1" backgroundColor="header"
+		                       foregroundColor="white" backgroundColorSelected="bluette" itemCornerRadius="12" foregroundColorSelected="yellow" />
+		<widget name="sublist" position="950,180" size="600,700" itemHeight="70" font="Regular; 32" scrollbarMode="showNever" transparent="1" backgroundColor="header"
+		                       foregroundColor="white" backgroundColorSelected="bluette" itemCornerRadius="12" foregroundColorSelected="yellow" />
+		<widget name="description" position="center,853" size="1180,300" font="Regular;27" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT01" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- MultiBootWizard -->
+	<screen name="MultiBootWizard" position="fill" title="MultiBoot maintenance" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRGY"/>
+		<widget name="config" position="379,180" size="1170,520" itemHeight="50" font="Regular;35" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="2" scrollbarRadius="5" scrollbarMode="showOnDemand"/>
+		<widget source="description" render="Label" position="379,750" size="1170,150" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2"/>
+		<widget source="options" render="Label" position="379,800" size="1170,190" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2"/>
+	</screen>
+
+	<!-- O-ATV QuickMenu Devices -->
+	<screen name="QuickMenuDevices" position="fill" title="Devices" flags="wfNoBorder" >
+		<panel name="p800_Template_menu"/>
+		<panel name="M"/>
+		<eLabel text="Available Devices" position="379,183" size="820,50" font="Regular;30" halign="left" foregroundColor="white" backgroundColor="bluette" transparent="0" />
+		<widget source="devicelist" render="Listbox" position="70,240" size="820,340" scrollbarRadius="5" scrollbarMode="showOnDemand" transparent="1" >
+			<convert type="TemplatedMultiContent">
+				{"template": [
+				 MultiContentEntryText(pos = (80, 0), size = (720, 40), font=0, color=0x59a5f5, text = 0),
+				 MultiContentEntryText(pos = (105, 40), size = (600, 60), font=1, flags = RT_VALIGN_TOP, text = 1),
+				 MultiContentEntryPixmapAlphaBlend(pos = (0, 0), size = (80, 80), png = 2),
+				],
+				"fonts": [gFont("Regular",32),gFont("Regular",26)],
+				"itemHeight": 110
+				}
+			</convert>
+		</widget>
+		<widget name="lab1" zPosition="2" position="379,183" size="820,40" font="Regular;32" backgroundColor="header" foregroundColor="white" halign="center" transparent="0" />
+		<!-- eLabel name="DEBUG" text="AT02" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV Software Panel -->
+	<screen name="SoftwarePanel" position="fill" title="SoftwarePanel" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="nRG"/>
+		<widget source="list" render="Listbox" position="379,240" size="1170,640" scrollbarRadius="5" scrollbarMode="showOnDemand" foregroundColor="white" backgroundColor="header"
+		        backgroundColorSelected="bluette" itemCornerRadius="12" foregroundColorSelected="white" transparent="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [
+						MultiContentEntryText(pos = (10, 1), size = (750, 50), font=0, flags = RT_HALIGN_LEFT, text = 0), # index 0 is the name
+						MultiContentEntryText(pos = (10, 40), size = (810, 30), font=1, color=0x91c7ff, flags = RT_HALIGN_LEFT, text = 2), # index 2 is the description
+						MultiContentEntryPixmapAlphaBlend(pos = (970, 2), size = (48, 48), png = 4), # index 4 is the status pixmap
+						MultiContentEntryPixmapAlphaBlend(pos = (0, 50), size = (700, 0), png = 5), # index 5 is the div pixmap
+					],
+				"fonts": [gFont("Regular",32),gFont("Regular",26)],
+				"itemHeight": 80
+				}
+			</convert>
+		</widget>
+		<widget name="a_off" position="1630,760" zPosition="2" size="256,256" pixmap="MadMax/icons/aoff.png" alphatest="on" />
+		<widget name="a_red" position="1630,760" zPosition="2" size="256,256" pixmap="MadMax/icons/ared.png" alphatest="on" />
+		<widget name="a_yellow" position="1630,760" zPosition="2" size="256,256" pixmap="MadMax/icons/ayellow.png" alphatest="on" />
+		<widget name="a_green" position="1630,760" zPosition="2" size="256,256" pixmap="MadMax/icons/agreen.png" alphatest="on" />
+		<widget name="feedstatusRED"    position="900,180" size="200,40" zPosition="2" foregroundColor="#ffffff" backgroundColor="header" font="Regular;30" halign="left" transparent="1" />
+		<widget name="feedstatusYELLOW" position="900,180" size="200,40" zPosition="2" foregroundColor="#ffffff" backgroundColor="header" font="Regular;30" halign="left" transparent="1" />
+		<widget name="feedstatusGREEN"  position="900,180" size="200,40" zPosition="2" foregroundColor="#ffffff" backgroundColor="header" font="Regular;30" halign="left" transparent="1" />
+		<widget name="packagetext"      position="379,180" size="820,40" font="Regular;36" halign="left" foregroundColor="#ffffff" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget name="packagenr"        position="830,180" size="100,40" zPosition="1" font="Regular;36" halign="left" foregroundColor="ltbluette" backgroundColor="header" transparent="1" />
+		<!-- eLabel name="DEBUG" text="AT03" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Software Panel -->
+	<screen name="SoftcamPanel" position="fill" title="Softcam Panel" flags="wfNoBorder">
+		<panel name="p900_Template"/>
+		<panel name="nRGYB"/>
+		<ePixmap position="70,150" zPosition="3" size="120,157" pixmap="MadMax/icons/emupic.png" alphatest="blend" transparent="1" />
+		<widget name="config"    position="180,260" size="710,50" font="Regular;32" itemHeight="40" halign="left" valign="center" foregroundColor="grey" backgroundColor="header" transparent="1" zPosition="1"/>
+		<widget name="actifcam"  position="180,210" size="710,40" font="Regular;32" halign="right" foregroundColor="yellow" backgroundColor="header" transparent="1" zPosition="3"  />
+		<widget name="actifcam2" position="180,320" size="710,50" font="Regular;36" foregroundColorSelected="yellow" backgroundColor="header" transparent="1" zPosition="3" />
+		<eLabel position="180,305" size="710,1" backgroundColor="#10404040" zPosition="2"/>
+		<widget name="ecminfo" position="180,415" size="730,500" font="Regular;32" foregroundColor="#58bcff" backgroundColor="header" transparent="1" zPosition="2" />
+		<ePixmap pixmap="MadMax/icons/scan-c.png" position="70,350" size="90,90" alphatest="blend" zPosition="2" />
+		<!-- Provider Data -->
+		<eLabel  position="1260,140" size="610,360" backgroundColor="header" zPosition="1"/>
+		<eLabel  position="1260,500" size="620,10"  backgroundColor="#FF000000" zPosition="1"/>
+		<!-- is crypted ? -->
+		<ePixmap position="1280,167" size="80,40" pixmap="MadMax/icons/ico_crypt_off.png" alphatest="blend" zPosition="2" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="MadMax/icons/ico_crypt_on.png" position="1280,167" size="80,40" alphatest="blend" zPosition="3" >
+			<convert type="ServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1390,160" size="490,40" font="Regular;36" foregroundColor="#FFFFFF" backgroundColor="header" transparent="1" zPosition="2" >
+			<convert type="ServiceName">Provider</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="1390,210" size="530,80" font="Regular;34" foregroundColor="yellow" backgroundColor="header" nowrap="1" transparent="1" zPosition="2" >
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<!-- Emu Info -->
+ 		<widget source="session.CurrentService" render="Label" position="1390,262" size="530,40" font="Regular;32" halign="left" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="3" >
+			<convert type="MMCaidInfo2">CryptInfo2</convert>
+		</widget>
+		<!-- ECM Time -->
+ 		<widget source="session.CurrentService" render="Label" position="1680,254" size="200,40" font="Regular;40" halign="rigt" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="3" >
+			<convert type="MMCaidInfo2">Delay</convert>
+		</widget>
+		<eLabel text="ms"   position="1800,257" size="120,40" font="Regular;36" foregroundColor="white" backgroundColor="header" transparent="1" zPosition="3" />
+		<eLabel position="1390,315" size="460,2" backgroundColor="#303030" zPosition="3" />
+		<eLabel text="RES :" position="1390,340" size="90,40" font="Regular;32" foregroundColor="white" backgroundColor="header" transparent="1" zPosition="2" />
+		<!-- Panel Video Resolution -->
+		<widget source="session.CurrentService" render="Label" position="1460,340" size="100,40" font="Regular;32" halign="right" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="3" >
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="x" position="1570,340" size="30,40" font="Regular;32" foregroundColor="#808080" backgroundColor="header" transparent="1" zPosition="3" />
+		<widget source="session.CurrentService" render="Label" position="1595,340" size="100,40" font="Regular;32" halign="left" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="3" >
+			<convert type="ServiceInfo">VideoHeight</convert>
+		</widget>
+		<!-- Panel SatType  -->
+		<widget source="session.FrontendInfo" render="Pixmap" pixmap="MadMax/icons/scan-s.png" position="1280,400" size="120,120" zPosition="2" alphatest="blend" >
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" pixmap="MadMax/icons/scan-t.png" position="1280,400" size="120,120" zPosition="2" alphatest="blend" >
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" pixmap="MadMax/icons/scan-c.png" position="1280,400" size="120,120" zPosition="2" alphatest="blend" >
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!-- TUNER Info -->
+		<eLabel text="TUN :" position="1390,395" size="90,40" font="Regular;32" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget source="session.FrontendInfo" render="FixedLabel" text="A" position="1490,395" size="20,40" font="Regular;32" halign="left" foregroundColor="#ffffff" backgroundColor="header" transparent="1" zPosition="2" >
+ 			<convert type="FrontendInfo">NUMBER</convert>
+ 			<convert type="ValueRange">0,0</convert>
+ 			<convert type="ConditionalShowHide" />
+ 		</widget>
+ 		<widget source="session.FrontendInfo" render="FixedLabel" text="B" position="1490,395" size="40,40" font="Regular;32" halign="left" foregroundColor="#ffffff" backgroundColor="header" transparent="1" zPosition="2" >
+ 			<convert type="FrontendInfo">NUMBER</convert>
+ 			<convert type="ValueRange">1,1</convert>
+ 			<convert type="ConditionalShowHide" />
+ 		</widget>
+ 		<widget source="session.FrontendInfo" render="FixedLabel" text="C" position="1490,395" size="40,40" font="Regular;32" halign="left" foregroundColor="#ffffff" backgroundColor="header" transparent="1" zPosition="2" >
+ 			<convert type="FrontendInfo">NUMBER</convert>
+ 			<convert type="ValueRange">2,2</convert>
+ 			<convert type="ConditionalShowHide" />
+ 		</widget>
+ 		<widget source="session.FrontendInfo" render="FixedLabel" text="D" position="1490,395" size="40,40" font="Regular;32" halign="left" foregroundColor="#ffffff" backgroundColor="header" transparent="1" zPosition="2" >
+ 			<convert type="FrontendInfo">NUMBER</convert>
+ 			<convert type="ValueRange">3,3</convert>
+ 			<convert type="ConditionalShowHide" />
+ 		</widget>
+		<widget source="session.CurrentService" render="Label" position="1540,395" size="200,40" font="Regular;32" halign="left" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="5" >
+			<convert type="ServiceOrbitalPosition"/>
+		</widget>
+		<!-- Sat Name Info -->
+		<widget source="session.CurrentService" render="Label" position="1650,395" size="200,40" font="Regular;32" halign="right" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="5" >
+			<convert type="PliExtraInfo">TransponderName</convert>
+		</widget>
+		<eLabel text="SNR :" position="1390,445" size="100,40" font="Regular;32" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget source="session.FrontendStatus" render="Label" position="1490,445" size="200,40" font="Regular;32" foregroundColor="#ffffff" backgroundColor="header" transparent="1" zPosition="2" >
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<eLabel text="AGC :" position="1670,445" size="100,40" font="Regular;32" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget source="session.FrontendStatus" render="Label" position="1770,445" size="120,40" font="Regular;32" foregroundColor="#ffffff" backgroundColor="bluette" transparent="1" zPosition="2" >
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+		<widget source="session.FrontendStatus" render="Progress" pixmap="MadMax/buttons/bar_snr.png" position="1390,485" size="460,6" borderWidth="1" borderColor="#404040" zPosition="2" >
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<!-- eLabel name="DEBUG" text="AT04" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV SoftCam Panel Install -->
+	<screen name="ShowSoftcamPackages" position="fill" title="Install Softcams" flags="wfNoBorder" >
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<widget source="list" render="Listbox" position="379,183" size="1170,720" scrollbarRadius="5" scrollbarMode="showOnDemand" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [
+						MultiContentEntryPixmapAlphaBlend(pos = (10, 5), size = (48, 48), png = 4), # index 4 is the status pixmap
+						MultiContentEntryText(pos = (90, 5), size = (720, 40), font=0, flags = RT_HALIGN_LEFT, text = 0), # index 0 is the name
+						MultiContentEntryText(pos = (90, 40), size = (720, 40), font=1, flags = RT_HALIGN_LEFT, text = 2, color=0x91c7ff, color_sel=0x04307e), # index 2 is the description
+						MultiContentEntryPixmapAlphaBlend(pos = (5, 58), size = (0, 0), png = 5), # index 4 is the div pixmap
+					],
+				"fonts": [gFont("Regular",32),gFont("Regular",28)],
+				"itemHeight": 80
+				}
+			</convert>
+		</widget>
+		<eLabel text="OK ="    position="1390,965"  size="0,0" font="Regular;32" valign="center" foregroundColor="#b0b0b0" backgroundColor="#101010" transparent="1" zPosition="1" />
+		<widget source="key_ok" render="Label" position="1360,1000" size="0,0" font="Regular; 30" foregroundColor="ltbluette" halign="left" backgroundColor="header" valign="center" transparent="1"/>
+		<!-- eLabel name="DEBUG" text="AT05" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV User Interface Setup -->
+	<screen name="setup_userinterface" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,00"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT06" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV OSD 3D Setup -->
+	<screen name="setup_osd3d" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT07" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV Video Setup -->
+	<screen name="VideoSetup" position="fill" title="Video Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="HelpWindow" position="center,700" size="1,1" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="1170,40"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="2" />
+		<widget name="description" position="center,753" size="1150,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT08" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV EPG Setup -->
+	<screen name="setup_epgsettings" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1170,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="0,0" size="1,1" transparent="1" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT09" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV EPGMulti Setup -->
+	<screen name="setup_epgmulti" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1170,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT10" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV EPGEnhanced Setup -->
+	<screen name="setup_epgenhanced" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1170,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT11" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV EPG Infobar Setup -->
+	<screen name="setup_epginfobar" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT12" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV EPG Infobar Graphical Setup -->
+	<screen name="setup_epginfobargraphical" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1170,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT13" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV EPG Graphical Setup -->
+	<screen name="setup_epggraphical" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1170,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT14" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV DVDPlayer Setup -->
+	<screen name="setup_dvdplayer" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT16" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Logs Setup -->
+	<screen name="setup_logs" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p900_Template"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="70,183" size="1790,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1790,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT17" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Time Setup -->
+	<screen name="setup_time" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT18" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Recording Setup -->
+	<screen name="setup_recording" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT20" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV TimeShift Setup -->
+	<screen name="setup_timeshift" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT21" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Special Features Setup -->
+	<screen name="setup_specialfeatures" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT22" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Display Setup -->
+	<screen name="setup_display" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1170,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT23" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Channel Selection Setup -->
+	<screen name="setup_channelselection" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT24" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Usage Setup -->
+	<screen name="setup_usage" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT25" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Remote Setup -->
+	<screen name="setup_remotesetup" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT26" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV HardDisk Setup -->
+	<screen name="setup_harddisk" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="exitbutton"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<widget name="HelpWindow" position="center,700" size="0,0" zPosition="1" alphatest="on"/>
+		<widget name="footnote" position="379,180" size="0,0"  font="Regular;32" foregroundColor="#73c6ff" backgroundColor="header" transparent="1" zPosition="1"/>
+		<!-- eLabel name="DEBUG" text="AT28" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV LED GigaBlue Setup -->
+	<screen name="LED_GigaSetup" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<panel name="M"/>
+		<widget name="config"      position="379,183" size="1160,520" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" zPosition="1" />
+		<widget name="description" position="center,753" size="1000,300" font="Regular;28" halign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<!-- eLabel name="DEBUG" text="AT29" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Device Panels -->
+	<screen name="DevicePanelConf" position="fill" title="UserManager" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="M"/>
+		<panel name="nRG"/>
+		<widget name="config"  position="379,183" size="1160,600" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" enableWrapAround="1" transparent="1" />
+		<widget name="Linconn" position="379,183" size="820,100" font="Regular;32" backgroundColor="header" transparent="1" />
+		<!-- eLabel name="DEBUG" text="AT30" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Haupt Screen -->
+	<screen name="OPENA_TV_HauptScreen" position="fill" title="openATV Haupt Screen" flags="wfNoBorders" >
+		<panel name="p900_Template" />
+		<panel name="MI" />
+		<widget name="text_header" position="379,183" size="825,80"  font="Regular;34" halign="center" valign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="0" zPosition="1" />
+		<widget name="liste"       position="70,290" size="840,540" font="Regular;30" itemHeight="40" foregroundColor="white" backgroundColor="header" scrollbarRadius="5" scrollbarMode="showOnDemand" transparent="1" zPosition="1" />
+		<widget name="menuname"    position="70,850" size="825,50"  font="Regular;36" halign="center" valign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="0" zPosition="1" />
+		<widget name="text_login"  position="379,183" size="820,100" foregroundColor="red"    backgroundColor="#02e2e2e" valign="center" halign="right" font="Regular;18" zPosition="2" transparent="1" />
+		<ePixmap name="logo" position="1350,40" size="450,75" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/openATVreader/pics/logo.png" transparent="1" alphatest="blend" zPosition="2" />
+		<widget  name="feedstatus"       position="1280,150" size="200,30" foregroundColor="#00ffffff" backgroundColor="bluette" transparent="1" zPosition="4" valign="center" halign="left" font="Regular;30" />
+		<widget  name="feedstatus_gruen" position="1460,150" size="350,30" foregroundColor="#00389416" backgroundColor="bluette" transparent="1" zPosition="4" valign="center" halign="left" font="Regular;30" />
+		<widget  name="feedstatus_gelb"  position="1460,150" size="350,30" foregroundColor="#00bab329" backgroundColor="bluette" transparent="1" zPosition="4" valign="center" halign="left" font="Regular;30" />
+		<widget  name="feedstatus_rot"   position="1460,150" size="350,30" foregroundColor="#00f23d21" backgroundColor="bluette" transparent="1" zPosition="4" valign="center" halign="left" font="Regular;30" />
+		<widget  name="avatar"           position="1280,220" size="50,50"  transparent="1" alphatest="blend" zPosition="4" />
+		<widget  name="infopanel"     position="1270,540" size="600,120" font="Regular;28" valign="top" halign="center" foregroundColor="yellow" backgroundColor="bluette" transparent="1" zPosition="2" />
+		<ePixmap name="ico_help"      position="1270,790" size="60,30"  pixmap="/usr/lib/enigma2/python/Plugins/Extensions/openATVreader/pics/pvr.png" alphatest="blend" zPosition="2" />
+		<widget  name="text_ico_help" position="1360,782" size="300,40" font="Regular;26" valign="center" halign="left" foregroundColor="#00ffffff" backgroundColor="header" transparent="1" zPosition="2" />
+		<ePixmap name="ico_menu"      position="1270,840" size="60,30"  pixmap="/usr/lib/enigma2/python/Plugins/Extensions/openATVreader/pics/menu.png" alphatest="blend" zPosition="2" />
+		<widget  name="text_ico_menu" position="1360,835" size="300,30" font="Regular;26" valign="center" halign="left" foregroundColor="#00ffffff" backgroundColor="header" transparent="1" zPosition="2" />
+		<ePixmap position="70,988"  pixmap="MadMax/buttons/redpanel.png"    size="30,30" alphatest="blend" zPosition="2" />
+		<widget name="text_ico_red" position="120,955" size="210,95" zPosition="1" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" />
+		<ePixmap position="360,988" pixmap="MadMax/buttons/greenpanel.png"  size="30,30" alphatest="blend" zPosition="2" />
+		<widget name="text_ico_green"  position="400,955" size="210,95" zPosition="1" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" />
+		<ePixmap position="650,988"  pixmap="MadMax/buttons/yellowpanel.png"    size="30,30" alphatest="blend" zPosition="2" />
+		<widget name="text_ico_yellow"  position="690,955" size="210,95" zPosition="1" font="Regular;30" halign="center" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" />
+		<ePixmap position="940,988"  pixmap="MadMax/buttons/bluepanel.png"    size="30,30" alphatest="blend" zPosition="2" />
+		<widget name="text_ico_blue"  position="980,955" size="210,95" zPosition="1" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" />
+		<!-- eLabel name="DEBUG" text="AT31" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Reader Setup -->
+	<screen name="OPENA_TV_Setup" position="fill" title="openATV Reader Setup" flags="wfNoBorder" >
+		<panel name="p800_Template_menu" />
+		<widget name="text_header" position="379,183" size="820,50" font="Regular;36" halign="center" valign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="0" zPosition="1" />
+		<widget name="menuname"    position="379,850" size="820,50" font="Regular;36" halign="center" valign="center" foregroundColor="ltbluette" backgroundColor="bluette" transparent="0" zPosition="1" />
+		<widget name="config" position="379,250" size="1170,680" font="Regular;30" itemHeight="40" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" scrollbarRadius="5" scrollbarMode="showOnDemand" />
+		<ePixmap position="70,1025"  pixmap="MadMax/buttons/redpanel.png"    size="30,30" alphatest="blend" zPosition="2" />
+		<widget name="text_ico_red" position="120,992" size="210,95" zPosition="1" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" />
+		<ePixmap position="360,1025" pixmap="MadMax/buttons/greenpanel.png"  size="30,30" alphatest="blend" zPosition="2" />
+		<widget name="text_ico_green"  position="400,992" size="210,95" zPosition="1" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" />
+		<!-- eLabel name="DEBUG" text="AT32" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV About -->
+	<screen name="OPENA_TV_About" position="center,center" size="1100,650" flags="wfNoBorders" transparent="0" backgroundColor="#10222222">
+		<eLabel name="header" position="0,0" size="1100,110" foregroundColor="green" backgroundColor="#161616" transparent="1" zPosition="1" />
+		<widget source="global.CurrentTime" render="Label" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" position="10,5" size="1080,100" font="Regular; 26" halign="left" transparent="1" zPosition="2">
+			<convert type="ClockToText">Format:%d.%m.%Y</convert>
+		</widget>
+		<widget name="menuname" position="10,5" size="1080,100" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" halign="center" font="Regular; 26" zPosition="1" transparent="1" />
+		<widget name="text_header" position="10,50" size="1080,100" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" halign="center" font="Regular; 26" zPosition="1" transparent="1" />
+		<widget source="global.CurrentTime" render="Label" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" position="937,5" size="108,31" font="Regular; 26" halign="right" transparent="1" zPosition="2">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" position="1045,5" size="62,31" font="Regular; 26" valign="top" halign="left" transparent="1" zPosition="2">
+			<convert type="ClockToText">Format::%S</convert>
+		</widget>
+		<widget name="text1" position="10,130" size="1080,34" foregroundColor="ltbluette" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;30" />
+		<widget name="text2" position="10,160" size="1080,34" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="text3" position="10,195" size="1080,34" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="pp"  position="10,240" size="1080,30" foregroundColor="yellow" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;30" />
+		<widget name="pp1" position="10,275" size="1080,30" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="pp2" position="10,305" size="1080,30" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="pp3" position="10,330" size="1080,30" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="pp4" position="10,365" size="1080,30" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="pp5" position="10,395" size="1080,30" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="pp6" position="10,425" size="1080,30" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<widget name="pp7" position="10,455" size="1080,30" foregroundColor="#00ffffff" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<ePixmap name="ico_paypal" position="375,510" size="350,91" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/openATVreader/pics/paypal.png" alphatest="blend" zPosition="2" />
+		<widget name="text_info" position="10,600" size="1095,30" foregroundColor="yellow" backgroundColor="#102e2e2e" transparent="1" zPosition="2" halign="center" font="Regular;26" />
+		<!-- eLabel name="DEBUG" text="AT33" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV ChannelSelection Small -->
+	<screen name="mySmallChannelSelection" position="fill" title="Setup" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="nRGYB"/>
+		<eLabel text="Select service to add..." position="center,183" foregroundColor="ltbluette" size="1160,50" noWrap="0" font="Regular; 35" backgroundColor="header" transparent="1" />
+		<widget name="list" position="389,260" size="1160,610" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" />
+		<!-- eLabel name="DEBUG" text="AT34" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Select Sat -->
+	<screen name="SelectSatsEntryScreen" position="fill" title="Select Sats Entry" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="M"/>
+		<panel name="nRGYB"/>
+		<eLabel text="Select Sats Entry" position="379,183" foregroundColor="header" size="800,50" font="Regular; 35" backgroundColor="header" transparent="1" />
+		<widget name="list" position="379,183" size="1170,500" itemHeight="30" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" />
+		<widget source="hint" render="Label" position="70,700" size="820,140" font="Regular; 20" foregroundColor="white" halign="center" backgroundColor="header" valign="center" transparent="1"/>
+
+		<!-- eLabel name="DEBUG" text="AT35" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+
+	<!-- O-ATV Software Manager -->
+	<screen name="SoftwareManagerInfo" position="fill" title="SoftwareManager information" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="M"/>
+		<panel name="nRGYB"/>
+		<widget source="Title" render="Label" position="379,183" foregroundColor="header" size="820,50" font="Regular; 35" backgroundColor="header" transparent="1" />
+		<widget source="list" render="Listbox" position="575,260" size="770,480" scrollbarRadius="5" scrollbarMode="showOnDemand" backgroundColor="header" foregroundColor="white" backgroundColorSelected="header" foregroundColorSelected="ltbluette" transparent="1" >
+			<convert type="TemplatedMultiContent">
+				{"template": [
+						MultiContentEntryText(pos = (5, 2), size = (695, 30), font=0, flags = RT_HALIGN_LEFT | RT_HALIGN_CENTER, text = 0), # index 0 is the name
+					],
+				"fonts": [gFont("Regular", 26),gFont("Regular", 30)],
+				"itemHeight": 40
+				}
+			</convert>
+		</widget>
+
+		<!-- eLabel name="DEBUG" text="AT36" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV Restore Image -->
+	<screen name="RestoreMenuImage" position="fill" title="Restore Backups" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="M"/>
+		<panel name="nRGYB"/>
+		<eLabel text="Restore Backups" position="379,183" foregroundColor="header" size="820,50" font="Regular; 35" backgroundColor="header" transparent="1" />
+		<widget name="filelist" position="575,260" size="770,560" itemHeight="40" font="Regular; 30" scrollbarRadius="5" scrollbarMode="showOnDemand" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" />
+		<!-- eLabel name="DEBUG" text="AT37" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- O-ATV softcam -->
+	<screen name="SoftcamSetup" position="fill" title="Softcam Setup" flags="wfNoBorder">
+		<panel name="p900_Template_emu"/>
+		<panel name="sRGB"/>
+		<widget name="config" position="50,180" size="770,490" enableWrapAround="1" itemHeight="40" font="Regular; 30" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" />
+		<widget name="info" position="65,510" size="770,400" font="Regular; 30" foregroundColor="ltbluette" backgroundColor="header" transparent="1" />
+		<!-- ***** SAT Icon ***** -->
+		<widget source="session.FrontendInfo" render="Pixmap" pixmap="MadMax/icons/sat.png" position="1180,280" size="70,70" alphatest="blend" zPosition="1" >
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" pixmap="MadMax/icons/dtt.png" position="1180,280" size="70,70" alphatest="blend" zPosition="1" >
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="Pixmap" pixmap="MadMax/icons/cable.png" position="1180,280" size="70,70" alphatest="blend" zPosition="1" >
+			<convert type="FrontendInfo">TYPE</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="MadMax/icons/iptv.png" position="1180,280" size="70,70" alphatest="blend" zPosition="1" transparent="1">
+			<convert type="MMServiceInfo">IsStream</convert>
+			<convert type="ConditionalShowHide">
+			</convert>
+		</widget>
+		<!-- ***** Tuner ***** -->
+		<eLabel text="Tun:" position="1270,280" size="90,40" font="Regular;30" foregroundColor="white" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget source="session.FrontendInfo" render="FixedLabel" text="A" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="1" >
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">0,0</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="B" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="1" >
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">1,1</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="C" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="1" >
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">2,2</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.FrontendInfo" render="FixedLabel" text="D" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="1" >
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">3,3</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!--E-->
+		<widget source="session.FrontendInfo" render="FixedLabel" text="E" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" zPosition="3" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">4,4</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!--F-->
+		<widget source="session.FrontendInfo" render="FixedLabel" text="F" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" zPosition="3" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">5,5</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!--G-->
+		<widget source="session.FrontendInfo" render="FixedLabel" text="G" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" zPosition="3" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">6,6</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!--H-->
+		<widget source="session.FrontendInfo" render="FixedLabel" text="H" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" zPosition="3" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">7,7</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!--I-->
+		<widget source="session.FrontendInfo" render="FixedLabel" text="I" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" zPosition="3" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">8,8</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!--J-->
+		<widget source="session.FrontendInfo" render="FixedLabel" text="J" position="1350,280" size="20,40" font="Regular;30" foregroundColor="ltbluette" backgroundColor="header" zPosition="3" transparent="1">
+			<convert type="FrontendInfo">NUMBER</convert>
+			<convert type="ValueRange">9,9</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!-- ***** Orbital ***** -->
+		<widget source="session.CurrentService" render="Label" position="1390,280" size="120,240" font="Regular;30" halign="left" text="DVB-T" foregroundColor="white" backgroundColor="header" transparent="1" zPosition="1" >
+			<convert type="ServiceOrbitalPosition"/>
+		</widget>
+		<!-- ***** System ***** -->
+		<widget source="session.CurrentService" render="Label" position="1500,280" size="260,240" font="Regular;30" halign="left" foregroundColor="ltbluette" backgroundColor="header" transparent="1" zPosition="1" >
+			<convert type="MMPliExtraInfo">TunerSystem</convert>
+		</widget>
+		<!-- ***** Quality ***** -->
+		<eLabel text="Snr:" position="1270,320" size="100,240" font="Regular;32" foregroundColor="white" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1350,320" size="130,40" font="Regular;32" halign="left" foregroundColor="ltbluette" backgroundColor="header" transparent="1" noWrap="1" zPosition="1" >
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<eLabel text="Ber:" position="1520,325" size="100,240" font="Regular;32" foregroundColor="white" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget source="session.FrontendStatus" render="Label" position="1600,325" size="160,40" font="Regular;32" halign="left" foregroundColor="ltbluette" backgroundColor="header" transparent="1" noWrap="1" zPosition="1" >
+			<convert type="FrontendInfo">BER</convert>
+		</widget>
+		<eLabel position="1180,370" size="575,1" backgroundColor="#808080" zPosition="1" />
+		<widget source="session.FrontendStatus" render="Progress" position="1180,367" size="575,5" foregroundColor="ltbluette" transparent="1" zPosition="1" >
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<!-- is crypted ? -->
+		<ePixmap position="1180,420" size="80,40" pixmap="MadMax/icons/ico_crypt_off.png" alphatest="blend" />
+		<widget source="session.CurrentService" render="Pixmap" pixmap="MadMax/icons/ico_crypt_on.png" position="1180,420" zPosition="4" size="80,40" alphatest="blend" >
+			<convert type="MMServiceInfo">IsCrypted</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="MadMax/icons/lan.png" position="1180,500" size="140,140" zPosition="2" scale="1" alphatest="blend" transparent="1">
+			<convert type="MMRouteInfo">Lan</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="session.CurrentService" render="Pixmap" pixmap="MadMax/icons/wifi.png" position="1180,500" size="140,140" zPosition="2" scale="1" alphatest="blend" transparent="1" >
+			<convert type="MMRouteInfo">Wifi</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<!-- eLabel name="DEBUG" text="AT37" position="20,20" size="300,60" font="Regular;40"  foregroundColor="red" backgroundColor="#10202020" transparent="1" zPosition="99"/-->
+	</screen>
+	<!-- MyMetrix Lite -->
+	<screen name="MainSettingsView" position="fill" flags="wfNoBorder">
+		<panel name="p800_Template_menu"/>
+		<panel name="sRG"/>
+		<widget name="menuList" position="379,180" size="1170,500" scrollbarRadius="5" scrollbarMode="showOnDemand" itemHeight="40" font="Regular; 30" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" />
+		<widget source="cancelBtn" render="Label" position="110,992" size="210,95" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget source="applyBtn" render="Label" position="400,992" size="210,95" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget name="helpertext" position="center,715" size="1170,190" font="Regular;26" foregroundColor="ltbluette" halign="center" backgroundColor="header" transparent="1"/>
+	</screen>
+
+	<screen name="OtherSettingsView" position="fill" flags="wfNoBorder" >
+		<panel name="sRGYB"/>
+		<panel name="p800_Template_menu"/>
+		<widget name="config" position="379,180" size="1170,500" scrollbarRadius="5" scrollbarMode="showOnDemand" itemHeight="40" font="Regular; 30" foregroundColor="#ffffff" backgroundColor="header" foregroundColorSelected="#ffffff" backgroundColorSelected="bluette" itemCornerRadius="12" transparent="1" />
+		<widget source="cancelBtn" render="Label" position="110,992" size="210,95" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget source="applyBtn" render="Label" position="400,992" size="210,95" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget source="defaultsBtn" render="Label" position="680,992" size="210,95" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget source="testBtn" render="Label" position="950,992" size="400,95" font="Regular;30" halign="left" valign="center" foregroundColor="#b0b0b0" backgroundColor="header" transparent="1" zPosition="1" />
+		<widget name="helpertext" position="center,715" size="1170,190" font="Regular;28" foregroundColor="ltbluette" halign="center" backgroundColor="header" transparent="1"/>
+	</screen>
+
+</skin>
