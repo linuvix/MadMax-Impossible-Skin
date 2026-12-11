@@ -117,7 +117,8 @@ class MMpliLayoutInfo(Poll, Converter):
     def getLoadAvg(self):
         textvalue = 'No info'
         try:
-            out_line = popen('cat /proc/loadavg').readline()
+            with open('/proc/loadavg', 'r') as loadavg_file:
+                out_line = loadavg_file.readline()
             info = 'loadavg:' + out_line[:15]
             textvalue = info
         except Exception:

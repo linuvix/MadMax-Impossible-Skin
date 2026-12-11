@@ -2,9 +2,11 @@
 from Components.Renderer.Renderer import Renderer
 from enigma import ePixmap, ePicLoad, eTimer
 try:
-    from urllib.request import urlopen, quote
+    from urllib.request import urlopen
+    from urllib.parse import quote
 except ImportError:
-    from urllib2 import urlopen, quote
+    from urllib2 import urlopen
+    from urllib import quote
 import json, re, os, socket, shutil
 from Components.AVSwitch import AVSwitch
 from Components.Pixmap import Pixmap

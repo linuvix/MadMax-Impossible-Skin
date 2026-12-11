@@ -15,7 +15,7 @@ class MMVpn(Converter):
     def getBoolean(self):
         tun_vpn = False
         try:
-            if "openvpn" in str(listdir("/var/run")):
+            if "openvpn" in listdir("/var/run"):
                 out = popen("ip tuntap show").read().split()
                 if out and 'tun0:' in out[0]:
                     tun_vpn = True
@@ -23,7 +23,7 @@ class MMVpn(Converter):
             pass
         try:
             if path.exists("/var/run/resolvconf/interfaces"):
-                if "wg0" in str(listdir("/var/run/resolvconf/interfaces")):
+                if "wg0" in listdir("/var/run/resolvconf/interfaces"):
                     out = popen("wg show").read().split()
                     if out and "handshake:" in out:
                         tun_vpn = True

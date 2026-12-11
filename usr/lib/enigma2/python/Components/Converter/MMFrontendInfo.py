@@ -132,10 +132,10 @@ class MMFrontendInfo(Converter):
 		elif self.type == self.SNR:
 			return self.source.snr or 0
 		elif self.type == self.BER:
-			if self.BER < self.range:
-				return self.BER or 0
-			else:
-				return self.range
+			ber = self.source.ber
+			if ber is None or ber < 0:
+				return 0
+			return min(ber, self.range)
 		elif self.type == self.TUNER_TYPE:
 			type = self.source.frontend_type
 			if type == 'DVB-S':

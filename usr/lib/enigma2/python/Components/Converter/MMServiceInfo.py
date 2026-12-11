@@ -165,8 +165,9 @@ class MMServiceInfo(Converter, object):
 
         if self.type == self.SUBSERVICES_AVAILABLE:
             try:
-                from Screens.InfoBar import InfoBar
-                return hasActiveSubservicesForCurrentChannel((':').join(info.getInfoString(iServiceInformation.sServiceref).split(':')[:11]))
+                from Screens.InfoBarGenerics import hasActiveSubservicesForCurrentChannel
+                service_ref = ':'.join(info.getInfoString(iServiceInformation.sServiceref).split(':')[:11])
+                return hasActiveSubservicesForCurrentChannel(service_ref)
             except Exception:
                 return False
 
