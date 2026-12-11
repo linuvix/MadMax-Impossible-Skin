@@ -1,30 +1,34 @@
 # -*- coding: utf-8 -*-
-#from __future__ import absolute_import
-import sys
-from os import path
-from enigma import iServiceInformation, iPlayableService
+
+from enigma import iServiceInformation, iPlayableService, eDVBCI_UI
 from Components.Converter.Converter import Converter
 from Components.Element import cached
 from Components.config import config
-from Tools.Transponder import ConvertToHumanReadable, getChannelNumber
+from Components.SystemInfo import SystemInfo
+from Tools.Transponder import ConvertToHumanReadable
 from Tools.GetEcmInfo import GetEcmInfo
 from Components.Converter.Poll import Poll
+from Tools.Directories import pathExists
+from skin import parameters
+
+dvbCIUI = eDVBCI_UI.getInstance()
 
 caid_data = (
-	( "0x100",  "0x1ff", "Seca",     "S",  True  ),
-	( "0x500",  "0x5ff", "Via",      "V",  True  ),
-	( "0x600",  "0x6ff", "Irdeto",   "I",  True  ),
-	( "0x900",  "0x9ff", "NDS",      "Nd", True  ),
-	( "0xb00",  "0xbff", "Conax",    "Co", True  ),
-	( "0xd00",  "0xdff", "CryptoW",  "Cw", True  ),
-	( "0xe00",  "0xeff", "PowerVU",  "P",  False ),
-	("0x1000", "0x10FF", "Tandberg", "TB", False ),
-	("0x1700", "0x17ff", "Beta",     "B",  True  ),
-	("0x1800", "0x18ff", "Nagra",    "N",  True  ),
-	("0x2600", "0x2600", "Biss",     "Bi", False ),
-	("0x4ae0", "0x4ae1", "Dre",      "D",  False ),
-	("0x4aee", "0x4aee", "BulCrypt", "B1", False ),
-	("0x5581", "0x5581", "BulCrypt", "B2", False )
+	("0x100", "0x1ff", "Seca", "S", "SECA", True),
+	("0x500", "0x5ff", "Via", "V", "VIA", True),
+	("0x600", "0x6ff", "Irdeto", "I", "IRD", True),
+	("0x900", "0x9ff", "NDS", "Nd", "NDS", True),
+	("0xb00", "0xbff", "Conax", "Co", "CONAX", True),
+	("0xd00", "0xdff", "CryptoW", "Cw", "CRW", True),
+	("0xe00", "0xeff", "PowerVU", "P", "PV", False),
+	("0x1000", "0x10FF", "Tandberg", "TB", "TAND", False),
+	("0x1700", "0x17ff", "Beta", "B", "BETA", True),
+	("0x1800", "0x18ff", "Nagra", "N", "NAGRA", True),
+	("0x2600", "0x2600", "Biss", "Bi", "BiSS", False),
+	("0x2700", "0x2710", "Dre3", "D3", "DRE3", False),
+	("0x4ae0", "0x4ae1", "Dre", "D", "DRE", False),
+	("0x4aee", "0x4aee", "BulCrypt", "B1", "BUL", False),
+	("0x5581", "0x5581", "BulCrypt", "B2", "BUL", False)
 )
 
 # stream type to codec map
@@ -52,14 +56,62 @@ codec_data = {
 	19: "N/A 19",
 	20: "N/A 20",
 	21: "SPARK",
+	40: "AVS2",
 }
+
 
 def addspace(text):
 	if text:
-		text += "  "
+		text += " "
 	return text
 
-class MMPliExtraInfo(Poll, Converter, object):
+def getCryptoInfo(info):
+	ecmdata = GetEcmInfo()
+	if info and info.getInfo(iServiceInformation.sIsCrypted) == 1:
+		data = ecmdata.getEcmData()
+		current_source = data[0]
+		current_caid = data[1]
+		current_provid = data[2]
+		current_ecmpid = data[3]
+	else:
+		current_source = ""
+		current_caid = "0"
+		current_provid = "0"
+		current_ecmpid = "0"
+	return current_source, current_caid, current_provid, current_ecmpid
+
+
+def createCurrentCaidLabel(info, currentCaid=None):
+	if currentCaid:
+		current_caid = currentCaid
+	else:
+		current_caid = getCryptoInfo(info)[1]
+	res = ""
+	decodingCiSlot = -1
+	NUM_CI = SystemInfo["CommonInterface"]
+	if NUM_CI and NUM_CI > 0:
+		if dvbCIUI:
+			for slot in range(NUM_CI):
+				stateDecoding = dvbCIUI.getDecodingState(slot)
+				stateSlot = dvbCIUI.getState(slot)
+				if stateDecoding == 2 and stateSlot not in (-1, 0, 3):
+					decodingCiSlot = slot
+		
+	if not pathExists("/tmp/ecm.info") and decodingCiSlot == -1:
+		return "FTA"
+		
+	if decodingCiSlot > -1 and not pathExists("/tmp/ecm.info"):
+		return "CI%d" % (decodingCiSlot)
+		
+	for caid_entry in caid_data:
+		if int(caid_entry[0], 16) <= int(current_caid, 16) <= int(caid_entry[1], 16):
+			res = caid_entry[4]
+	if decodingCiSlot > -1:
+		return "CI%d + %s" % (decodingCiSlot, res)
+	return res
+
+
+class MMPliExtraInfo(Poll, Converter):
 	def __init__(self, type):
 		Converter.__init__(self, type)
 		Poll.__init__(self)
@@ -67,34 +119,38 @@ class MMPliExtraInfo(Poll, Converter, object):
 		self.poll_interval = 1000
 		self.poll_enabled = True
 		self.ca_table = (
-			("CryptoCaidSecaAvailable",	"S",	False),
-			("CryptoCaidViaAvailable",	"V",	False),
-			("CryptoCaidIrdetoAvailable",	"I",	False),
-			("CryptoCaidNDSAvailable",	"Nd",	False),
-			("CryptoCaidConaxAvailable",	"Co",	False),
-			("CryptoCaidCryptoWAvailable",	"Cw",	False),
-			("CryptoCaidPowerVUAvailable",	"P",	False),
-			("CryptoCaidBetaAvailable",	"B",	False),
-			("CryptoCaidNagraAvailable",	"N",	False),
-			("CryptoCaidBissAvailable",	"Bi",	False),
-			("CryptoCaidDreAvailable",	"D",	False),
-			("CryptoCaidBulCrypt1Available", "B1",	False),
-			("CryptoCaidBulCrypt2Available", "B2",	False),
-			("CryptoCaidTandbergAvailable",	"T",	False),
-			("CryptoCaidSecaSelected",	"S",	True),
-			("CryptoCaidViaSelected",	"V",	True),
-			("CryptoCaidIrdetoSelected",	"I",	True),
-			("CryptoCaidNDSSelected",	"Nd",	True),
-			("CryptoCaidConaxSelected",	"Co",	True),
-			("CryptoCaidCryptoWSelected",	"Cw",	True),
-			("CryptoCaidPowerVUSelected",	"P",	True),
-			("CryptoCaidBetaSelected",	"B",	True),
-			("CryptoCaidNagraSelected",	"N",	True),
-			("CryptoCaidBissSelected",	"Bi",	True),
-			("CryptoCaidDreSelected",	"D",	True),
-			("CryptoCaidBulCrypt1Selected",	"B1",	True),
-			("CryptoCaidBulCrypt2Selected",	"B2",	True),
-			("CryptoCaidTandbergSelected",	"T",	True)
+			("CryptoCaidSecaAvailable", "S", False),
+			("CryptoCaidViaAvailable", "V", False),
+			("CryptoCaidIrdetoAvailable", "I", False),
+			("CryptoCaidNDSAvailable", "Nd", False),
+			("CryptoCaidConaxAvailable", "Co", False),
+			("CryptoCaidCryptoWAvailable", "Cw", False),
+			("CryptoCaidPowerVUAvailable", "P", False),
+			("CryptoCaidBetaAvailable", "B", False),
+			("CryptoCaidNagraAvailable", "N", False),
+			("CryptoCaidBissAvailable", "Bi", False),
+			("CryptoCaidDre3Available", "D3", False),
+			("CryptoCaidDreAvailable", "D", False),
+			("CryptoCaidBulCrypt1Available", "B1", False),
+			("CryptoCaidBulCrypt2Available", "B2", False),
+			("CryptoCaidVerimatrixAvailable", "Vm", False),
+			("CryptoCaidTandbergAvailable", "TB", False),
+			("CryptoCaidSecaSelected", "S", True),
+			("CryptoCaidViaSelected", "V", True),
+			("CryptoCaidIrdetoSelected", "I", True),
+			("CryptoCaidNDSSelected", "Nd", True),
+			("CryptoCaidConaxSelected", "Co", True),
+			("CryptoCaidCryptoWSelected", "Cw", True),
+			("CryptoCaidPowerVUSelected", "P", True),
+			("CryptoCaidBetaSelected", "B", True),
+			("CryptoCaidNagraSelected", "N", True),
+			("CryptoCaidBissSelected", "Bi", True),
+			("CryptoCaidDre3Selected", "D3", True),
+			("CryptoCaidDreSelected", "D", True),
+			("CryptoCaidBulCrypt1Selected", "B1", True),
+			("CryptoCaidBulCrypt2Selected", "B2", True),
+			("CryptoCaidVerimatrixSelected", "Vm", True),
+			("CryptoCaidTandbergSelected", "TB", True),
 		)
 		self.ecmdata = GetEcmInfo()
 		self.feraw = self.fedata = self.updateFEdata = None
@@ -115,217 +171,30 @@ class MMPliExtraInfo(Poll, Converter, object):
 	def createCryptoBar(self, info):
 		res = ""
 		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
+		colors = parameters.get("PliExtraInfoColors", (0x0000FF00, 0x00FFFF00, 0x007F7F7F, 0x00FFFFFF)) # "found", "not found", "available", "default" colors
 
 		for caid_entry in caid_data:
 			if int(caid_entry[0], 16) <= int(self.current_caid, 16) <= int(caid_entry[1], 16):
-				color = r"\c0000??00"
+				color = "\c%08x" % colors[0] # green
 			else:
-				color = r"\c007?7?7?"
+				color = "\c%08x" % colors[2] # grey
 				try:
 					for caid in available_caids:
 						if int(caid_entry[0], 16) <= caid <= int(caid_entry[1], 16):
-							color = r"\c00????00"
+							color = "\c%08x" % colors[1] # yellow
 				except:
 					pass
 
-			if color != r"\c007?7?7?" or caid_entry[4]:
-				if res: res += " "
+			if color != "\c%08x" % colors[2] or caid_entry[5]:
+				if res:
+					res += " "
 				res += color + caid_entry[3]
 
-		res += r"\c00??????"
+		res += "\c%08x" % colors[3] # white (this acts like a color "reset" for following strings
 		return res
 
-	def createCryptoSeca(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x100', 16) <= int(self.current_caid, 16) <= int('0x1ff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x100', 16) <= caid <= int('0x1ff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'S'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoVia(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x500', 16) <= int(self.current_caid, 16) <= int('0x5ff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x500', 16) <= caid <= int('0x5ff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'V'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoIrdeto(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x600', 16) <= int(self.current_caid, 16) <= int('0x6ff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x600', 16) <= caid <= int('0x6ff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'I'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoNDS(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x900', 16) <= int(self.current_caid, 16) <= int('0x9ff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x900', 16) <= caid <= int('0x9ff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'NDS'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoConax(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0xb00', 16) <= int(self.current_caid, 16) <= int('0xbff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0xb00', 16) <= caid <= int('0xbff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'CO'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoCryptoW(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0xd00', 16) <= int(self.current_caid, 16) <= int('0xdff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0xd00', 16) <= caid <= int('0xdff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'CW'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoPowerVU(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0xe00', 16) <= int(self.current_caid, 16) <= int('0xeff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0xe00', 16) <= caid <= int('0xeff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'P'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoTandberg(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x1010', 16) <= int(self.current_caid, 16) <= int('0x1010', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x1010', 16) <= caid <= int('0x1010', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'T'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoBeta(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x1700', 16) <= int(self.current_caid, 16) <= int('0x17ff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x1700', 16) <= caid <= int('0x17ff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'B'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoNagra(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x1800', 16) <= int(self.current_caid, 16) <= int('0x18ff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x1800', 16) <= caid <= int('0x18ff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'N'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoBiss(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x2600', 16) <= int(self.current_caid, 16) <= int('0x26ff', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x2600', 16) <= caid <= int('0x26ff', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'BI'
-		res += r"\c00??????"
-		return res
-
-	def createCryptoDre(self, info):
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-		if int('0x4ae0', 16) <= int(self.current_caid, 16) <= int('0x4ae1', 16):
-			color = r"\c004c7d3f"
-		else:
-			color = r"\c009?9?9?"
-			try:
-				for caid in available_caids:
-					if int('0x4ae0', 16) <= caid <= int('0x4ae1', 16):
-						color = r"\c00eeee00"
-			except:
-				pass
-		res = color + 'DC'
-		res += r"\c00??????"
-		return res
+	def createCurrentCaidLabel(self, info):
+		return createCurrentCaidLabel(info, self.current_caid)
 
 	def createCryptoSpecial(self, info):
 		caid_name = "FTA"
@@ -334,68 +203,30 @@ class MMPliExtraInfo(Poll, Converter, object):
 				if int(caid_entry[0], 16) <= int(self.current_caid, 16) <= int(caid_entry[1], 16):
 					caid_name = caid_entry[2]
 					break
-			return caid_name + ":%04x:%04x:%04x" % (int(self.current_caid, 16), int(self.current_provid, 16), info.getInfo(iServiceInformation.sSID))
-		except:
-			pass
-		return ""
-
-	def createCryptoNameCaid(self, info):
-		caid_name = "FTA"
-		if int(self.current_caid, 16) == 0:
-			return caid_name
-		try:
-			for caid_entry in caid_data:
-				if int(caid_entry[0], 16) <= int(self.current_caid, 16) <= int(caid_entry[1], 16):
-					caid_name = caid_entry[2]
-					break
-			return caid_name + ":%04x" % (int(self.current_caid, 16))
+			return caid_name + ":%04x:%04x:%04x:%04x" % (int(self.current_caid, 16), int(self.current_provid, 16), info.getInfo(iServiceInformation.sSID), int(self.current_ecmpid, 16))
 		except:
 			pass
 		return ""
 
 	def createResolution(self, info):
-		video_height = 0
-		video_width = 0
-		video_pol = " "
-		video_rate = 0
-		if path.exists("/proc/stb/vmpeg/0/yres"):
-			f = open("/proc/stb/vmpeg/0/yres", "r")
+		xres = info.getInfo(iServiceInformation.sVideoWidth)
+		if xres == -1:
+			return ""
+		yres = info.getInfo(iServiceInformation.sVideoHeight)
+		mode = ("i", "p", " ")[info.getInfo(iServiceInformation.sProgressive)]
+		fps = (info.getInfo(iServiceInformation.sFrameRate) + 500) // 1000
+		if not fps or fps == -1:
 			try:
-				video_height = int(f.read(), 16)
+				fps = (int(open("/proc/stb/vmpeg/0/framerate", "r").read()) + 500) // 1000
 			except:
 				pass
-			f.close()
-		if path.exists("/proc/stb/vmpeg/0/xres"):
-			f = open("/proc/stb/vmpeg/0/xres", "r")
-			try:
-				video_width = int(f.read(), 16)
-			except:
-				pass
-			f.close()
-		if path.exists("/proc/stb/vmpeg/0/progressive"):
-			f = open("/proc/stb/vmpeg/0/progressive", "r")
-			try:
-				video_pol = "p" if int(f.read(), 16) else "i"
-			except:
-				pass
-			f.close()
-		if path.exists("/proc/stb/vmpeg/0/framerate"):
-			f = open("/proc/stb/vmpeg/0/framerate", "r")
-			try:
-				video_rate = int(f.read())
-			except:
-				pass
-			f.close()
+		return "%sx%s%s%s" % (xres, yres, mode, fps)
 
-		fps  = str((video_rate + 500) / 1000).replace(".5", "")
-		gamma = ("SDR", "HDR", "HDR10", "HLG", "")[info.getInfo(iServiceInformation.sGamma)]
-		return str(video_width) + "x" + str(video_height) + video_pol + fps + addspace(gamma)
+	def createGamma(self, info):
+		return ("SDR", "HDR", "HDR10", "HLG", "")[info.getInfo(iServiceInformation.sGamma)]
 
 	def createVideoCodec(self, info):
-		return codec_data.get(info.getInfo(iServiceInformation.sVideoType), "N/A")
-
-	def createServiceRef(self, info):
-		return info.getInfoString(iServiceInformation.sServiceref)
+		return codec_data.get(info.getInfo(iServiceInformation.sVideoType), _("N/A"))
 
 	def createPIDInfo(self, info):
 		vpid = info.getInfo(iServiceInformation.sVideoPID)
@@ -404,12 +235,18 @@ class MMPliExtraInfo(Poll, Converter, object):
 		sidpid = info.getInfo(iServiceInformation.sSID)
 		tsid = info.getInfo(iServiceInformation.sTSID)
 		onid = info.getInfo(iServiceInformation.sONID)
-		if vpid < 0 : vpid = 0
-		if apid < 0 : apid = 0
-		if pcrpid < 0 : pcrpid = 0
-		if sidpid < 0 : sidpid = 0
-		if tsid < 0 : tsid = 0
-		if onid < 0 : onid = 0
+		if vpid < 0:
+			vpid = 0
+		if apid < 0:
+			apid = 0
+		if pcrpid < 0:
+			pcrpid = 0
+		if sidpid < 0:
+			sidpid = 0
+		if tsid < 0:
+			tsid = 0
+		if onid < 0:
+			onid = 0
 		return "%d-%d:%05d:%04d:%04d:%04d" % (onid, tsid, sidpid, vpid, apid, pcrpid)
 
 	def createTransponderInfo(self, fedata, feraw, info):
@@ -419,32 +256,25 @@ class MMPliExtraInfo(Poll, Converter, object):
 				return refstr.split(":")[10].replace("%3a", ":").replace("%3A", ":")
 			return ""
 		elif "DVB-T" in feraw.get("tuner_type"):
-			tmp = addspace(self.createChannelNumber(fedata, feraw)) + addspace(self.createFrequency(fedata)) + addspace(self.createPolarization(fedata))
+			tmp = addspace(self.createChannelNumber(fedata, feraw)) + addspace(self.createFrequency(feraw)) + addspace(self.createPolarization(fedata))
 		else:
-			tmp = addspace(self.createFrequency(fedata)) + addspace(self.createPolarization(fedata))
+			tmp = addspace(self.createFrequency(feraw)) + addspace(self.createPolarization(fedata))
 		return addspace(self.createTunerSystem(fedata)) + tmp + addspace(self.createSymbolRate(fedata, feraw)) + addspace(self.createFEC(fedata, feraw)) \
 			+ addspace(self.createModulation(fedata)) + addspace(self.createOrbPos(feraw)) + addspace(self.createMisPls(fedata))
 
-	def createFrequency(self, fedata):
-		py_version = sys.version_info.major
-		frequency = fedata.get("frequency")
+	def createFrequency(self, feraw):
+		frequency = feraw.get("frequency")
 		if frequency:
-			frequency = str(frequency)
-			if py_version == 2:
-				return frequency
+			if "DVB-T" in feraw.get("tuner_type"):
+				return "%d %s" % (int(frequency // 1000000. + 0.5), _("MHz"))
 			else:
-				return frequency[:-3]
+				return str(int(frequency // 1000 + 0.5))
 		return ""
 
 	def createChannelNumber(self, fedata, feraw):
-		py_version = sys.version_info.major
-		if py_version == 2:
-			return "DVB-T" in feraw.get("tuner_type") and fedata.get("channel") or ""
-		else:
-			return "DVB-T" in feraw.get("tuner_type") and fedata.get("channel").replace(".5", "") or ""
+		return "DVB-T" in feraw.get("tuner_type") and fedata.get("channel") or ""
 
 	def createSymbolRate(self, fedata, feraw):
-		py_version = sys.version_info.major
 		if "DVB-T" in feraw.get("tuner_type"):
 			bandwidth = fedata.get("bandwidth")
 			if bandwidth:
@@ -452,11 +282,7 @@ class MMPliExtraInfo(Poll, Converter, object):
 		else:
 			symbolrate = fedata.get("symbol_rate")
 			if symbolrate:
-				symbolrate = str(symbolrate)
-				if py_version == 2:
-					return symbolrate
-				else:
-					return symbolrate[:-3]
+				return str(symbolrate // 1000)
 		return ""
 
 	def createPolarization(self, fedata):
@@ -466,7 +292,7 @@ class MMPliExtraInfo(Poll, Converter, object):
 		if "DVB-T" in feraw.get("tuner_type"):
 			code_rate_lp = fedata.get("code_rate_lp")
 			code_rate_hp = fedata.get("code_rate_hp")
-			guard_interval = fedata.get('guard_interval')
+			guard_interval = fedata.get("guard_interval")
 			if code_rate_lp and code_rate_hp and guard_interval:
 				return code_rate_lp + "-" + code_rate_hp + "-" + guard_interval
 		else:
@@ -493,19 +319,12 @@ class MMPliExtraInfo(Poll, Converter, object):
 		return fedata.get("system") or ""
 
 	def createOrbPos(self, feraw):
-		py_version = sys.version_info.major
 		orbpos = feraw.get("orbital_position")
 		if orbpos:
 			if orbpos > 1800:
-				if py_version == 2:
-					return str(float(3600 - orbpos) / 10.0) + '\xc2\xb0 W'
-				else:
-					return _("%.1f° W") % ((3600 - orbpos) / 10.0)
+				return _("%.1f° W") % ((3600 - orbpos) / 10.0)
 			elif orbpos > 0:
-				if py_version == 2:
-					return str(float(orbpos) / 10.0) + '\xc2\xb0 E'
-				else:
-					return _("%.1f° E") % (orbpos / 10.0)
+				return _("%.1f° E") % (orbpos / 10.0)
 		return ""
 
 	def createOrbPosOrTunerSystem(self, fedata, feraw):
@@ -513,116 +332,6 @@ class MMPliExtraInfo(Poll, Converter, object):
 		if orbpos != "":
 			return orbpos
 		return self.createTunerSystem(fedata)
-
-	def createTransponderName(self, feraw):
-		orbpos = feraw.get("orbital_position")
-		if orbpos is None: # Not satellite
-			return ""
-		freq = feraw.get("frequency")
-		if freq and freq < 10700000: # C-band
-			if orbpos > 1800:
-				orbpos += 1
-			else:
-				orbpos -= 1
-
-		sat_names = {
-			30:   'Rascom/Eutelsat 3E',
-			48:   'SES 5',
-			70:   'Eutelsat 7E',
-			90:   'Eutelsat 9E',
-			100:  'Eutelsat 10E',
-			130:  'Hot Bird',
-			160:  'Eutelsat 16E',
-			192:  'Astra 1KR/1L/1M/1N',
-			200:  'Arabsat 20E',
-			216:  'Eutelsat 21.5E',
-			235:  'Astra 3',
-			255:  'Eutelsat 25.5E',
-			260:  'Badr 4/5/6',
-			282:  'Astra 2E/2F/2G',
-			305:  'Arabsat 30.5E',
-			315:  'Astra 5',
-			330:  'Eutelsat 33E',
-			360:  'Eutelsat 36E',
-			380:  'Paksat',
-			390:  'Hellas Sat',
-			400:  'Express 40E',
-			420:  'Turksat',
-			450:  'Intelsat 45E',
-			480:  'Afghansat',
-			490:  'Yamal 49E',
-			530:  'Express 53E',
-			570:  'NSS 57E',
-			600:  'Intelsat 60E',
-			620:  'Intelsat 62E',
-			685:  'Intelsat 68.5E',
-			705:  'Eutelsat 70.5E',
-			720:  'Intelsat 72E',
-			750:  'ABS',
-			765:  'Apstar',
-			785:  'ThaiCom',
-			800:  'Express 80E',
-			830:  'Insat',
-			851:  'Intelsat/Horizons',
-			880:  'ST2',
-			900:  'Yamal 90E',
-			915:  'Mesat',
-			950:  'NSS/SES 95E',
-			1005: 'AsiaSat 100E',
-			1030: 'Express 103E',
-			1055: 'Asiasat 105E',
-			1082: 'NSS/SES 108E',
-			1100: 'BSat/NSAT',
-			1105: 'ChinaSat',
-			1130: 'KoreaSat',
-			1222: 'AsiaSat 122E',
-			1380: 'Telstar 18',
-			1440: 'SuperBird',
-			2310: 'Ciel',
-			2390: 'Echostar/Galaxy 121W',
-			2410: 'Echostar/DirectTV 119W',
-			2500: 'Echostar/DirectTV 110W',
-			2630: 'Galaxy 97W',
-			2690: 'NIMIQ 91W',
-			2780: 'NIMIQ 82W',
-			2830: 'Echostar/QuetzSat',
-			2880: 'AMC 72W',
-			2900: 'Star One',
-			2985: 'Echostar 61.5W',
-			2990: 'Amazonas',
-			3020: 'Intelsat 58W',
-			3045: 'Intelsat 55.5W',
-			3070: 'Intelsat 53W',
-			3100: 'Intelsat 50W',
-			3150: 'Intelsat 45W',
-			3169: 'Intelsat 43.1W',
-			3195: 'SES 40.5W',
-			3225: 'NSS/Telstar 37W',
-			3255: 'Intelsat 34.5W',
-			3285: 'Intelsat 31.5W',
-			3300: 'Hispasat',
-			3325: 'Intelsat 27.5W',
-			3355: 'Intelsat 24.5W',
-			3380: 'SES 22W',
-			3400: 'NSS 20W',
-			3420: 'Intelsat 18W',
-			3450: 'Telstar 15W',
-			3460: 'Express 14W',
-			3475: 'Eutelsat 12.5W',
-			3490: 'Express 11W',
-			3520: 'Eutelsat 8W',
-			3530: 'Nilesat/Eutelsat 7W',
-			3550: 'Eutelsat 5W',
-			3560: 'Amos',
-			3592: 'Thor/Intelsat'
-		}
-
-		if orbpos in sat_names:
-			return sat_names[orbpos]
-		elif orbpos > 1800:
-			return str((float(3600 - orbpos)) / 10.0) + "W"
-		else:
-			return str((float(orbpos)) / 10.0) + "E"
 
 	def createProviderName(self, info):
 		return info.getInfoString(iServiceInformation.sProvider)
@@ -650,196 +359,113 @@ class MMPliExtraInfo(Poll, Converter, object):
 		if not info:
 			return ""
 
-		if self.type == "CryptoInfo":
-			self.getCryptoInfo(info)
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				return addspace(self.createCryptoBar(info)) + self.createCryptoSpecial(info)
-			else:
-				return addspace(self.createCryptoBar(info)) + addspace(self.current_source) + self.createCryptoSpecial(info)
+		try:
+			if self.type == "CryptoInfo":
+				self.getCryptoInfo(info)
+				if config.usage.show_cryptoinfo.value:
+					return addspace(self.createCryptoBar(info)) + self.createCryptoSpecial(info)
+				else:
+					return addspace(self.createCryptoBar(info)) + addspace(self.current_source) + self.createCryptoSpecial(info)
+				
+			if self.type == "CurrentCrypto":
+				self.getCryptoInfo(info)
+				return self.createCurrentCaidLabel(info)
 
-		if self.type == "CryptoBar":
-			if int(config.usage.show_cryptoinfo.value) > 0:
+			if self.type == "CryptoBar":
 				self.getCryptoInfo(info)
 				return self.createCryptoBar(info)
-			else:
-				return ""
 
-		if self.type == "CryptoSeca":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoSeca(info)
-			else:
-				return ""
-
-		if self.type == "CryptoVia":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoVia(info)
-			else:
-				return ""
-
-		if self.type == "CryptoIrdeto":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoIrdeto(info)
-			else:
-				return ""
-
-		if self.type == "CryptoNDS":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoNDS(info)
-			else:
-				return ""
-
-		if self.type == "CryptoConax":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoConax(info)
-			else:
-				return ""
-
-		if self.type == "CryptoCryptoW":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoCryptoW(info)
-			else:
-				return ""
-
-		if self.type == "CryptoBeta":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoBeta(info)
-			else:
-				return ""
-
-		if self.type == "CryptoNagra":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoNagra(info)
-			else:
-				return ""
-
-		if self.type == "CryptoBiss":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoBiss(info)
-			else:
-				return ""
-
-		if self.type == "CryptoDre":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoDre(info)
-			else:
-				return ""
-
-		if self.type == "CryptoTandberg":
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				self.getCryptoInfo(info)
-				return self.createCryptoTandberg(info)
-			else:
-				return ""
-
-		if self.type == "CryptoSpecial":
-			if int(config.usage.show_cryptoinfo.value) > 0:
+			if self.type == "CryptoSpecial":
 				self.getCryptoInfo(info)
 				return self.createCryptoSpecial(info)
-			else:
-				return ""
 
-		if self.type == "CryptoNameCaid":
-			if int(config.usage.show_cryptoinfo.value) > 0:
+			if self.type == "Resolution":
+				return self.createResolution(info)
+
+			if self.type == "ResolutionString":
+				return addspace(self.createResolution(info)) + self.createGamma(info)
+
+			if self.type == "VideoCodec":
+				return self.createVideoCodec(info)
+
+			if self.type == "Gamma":
+				return self.createGamma(info)
+
+			if self.updateFEdata:
+				feinfo = service.frontendInfo()
+				if feinfo:
+					self.feraw = feinfo.getAll(config.usage.infobar_frontend_source.value == "settings")
+					if self.feraw:
+						self.fedata = ConvertToHumanReadable(self.feraw)
+
+			feraw = self.feraw
+			if not feraw:
+				feraw = info.getInfoObject(iServiceInformation.sTransponderData)
+				fedata = ConvertToHumanReadable(feraw)
+			else:
+				fedata = self.fedata
+
+			if self.type == "All":
 				self.getCryptoInfo(info)
-				return self.createCryptoNameCaid(info)
-			else:
-				return ""
+				if config.usage.show_cryptoinfo.value:
+					return addspace(self.createProviderName(info)) + self.createTransponderInfo(fedata, feraw, info) + "\n" \
+					+ addspace(self.createCryptoBar(info)) + addspace(self.createCryptoSpecial(info)) + "\n" \
+					+ addspace(self.createPIDInfo(info)) + addspace(self.createVideoCodec(info)) + addspace(self.createResolution(info)) + self.createGamma(info)
+				else:
+					return addspace(self.createProviderName(info)) + self.createTransponderInfo(fedata, feraw, info) + "\n" \
+					+ addspace(self.createCryptoBar(info)) + self.current_source + "\n" \
+					+ addspace(self.createCryptoSpecial(info)) + addspace(self.createVideoCodec(info)) + addspace(self.createResolution(info)) + self.createGamma(info)
 
-		if self.type == "ResolutionString":
-			return self.createResolution(info)
+			if self.type == "PIDInfo":
+				return self.createPIDInfo(info)
 
-		if self.type == "VideoCodec":
-			return self.createVideoCodec(info)
-
-		if self.updateFEdata:
-			feinfo = service.frontendInfo()
-			if feinfo:
-				self.feraw = feinfo.getAll(config.usage.infobar_frontend_source.value == "settings")
-				if self.feraw:
-					self.fedata = ConvertToHumanReadable(self.feraw)
-
-		feraw = self.feraw
-		if not feraw:
-			feraw = info.getInfoObject(iServiceInformation.sTransponderData)
 			if not feraw:
 				return ""
-			fedata = ConvertToHumanReadable(feraw)
-		else:
-			fedata = self.fedata
-		if self.type == "All":
-			self.getCryptoInfo(info)
-			if int(config.usage.show_cryptoinfo.value) > 0:
-				return addspace(self.createProviderName(info)) + self.createTransponderInfo(fedata, feraw, info) + addspace(self.createTransponderName(feraw)) + "\n"\
-				+ addspace(self.createCryptoBar(info)) + addspace(self.createCryptoSpecial(info)) + "\n"\
-				+ addspace(self.createPIDInfo(info)) + addspace(self.createVideoCodec(info)) + self.createResolution(info)
-			else:
-				return addspace(self.createProviderName(info)) + self.createTransponderInfo(fedata, feraw, info) + addspace(self.createTransponderName(feraw)) + "\n" \
-				+ addspace(self.createCryptoBar(info)) + self.current_source + "\n" \
-				+ addspace(self.createCryptoSpecial(info)) + addspace(self.createVideoCodec(info)) + self.createResolution(info)
 
-		if self.type == "ServiceInfo":
-			return addspace(self.createProviderName(info)) + addspace(self.createTunerSystem(fedata)) + addspace(self.createFrequency(feraw)) + addspace(self.createPolarization(fedata)) \
-			+ addspace(self.createSymbolRate(fedata, feraw)) + addspace(self.createFEC(fedata, feraw)) + addspace(self.createModulation(fedata)) + addspace(self.createOrbPos(feraw)) + addspace(self.createTransponderName(feraw))\
-			+ addspace(self.createVideoCodec(info)) + self.createResolution(info)
+			if self.type == "ServiceInfo":
+				return addspace(self.createProviderName(info)) + addspace(self.createTunerSystem(fedata)) + addspace(self.createFrequency(feraw)) + addspace(self.createPolarization(fedata)) \
+				+ addspace(self.createSymbolRate(fedata, feraw)) + addspace(self.createFEC(fedata, feraw)) + addspace(self.createModulation(fedata)) + addspace(self.createOrbPos(feraw)) \
+				+ addspace(self.createVideoCodec(info)) + addspace(self.createResolution(info)) + self.createGamma(info)
 
-		if self.type == "TransponderInfo2line":
-			return addspace(self.createProviderName(info)) + addspace(self.createTunerSystem(fedata)) + addspace(self.createTransponderName(feraw)) + '\n'\
-			+ addspace(self.createFrequency(fedata)) + addspace(self.createPolarization(fedata))\
-			+ addspace(self.createSymbolRate(fedata, feraw)) + self.createModulation(fedata) + '-' + addspace(self.createFEC(fedata, feraw))
+			if self.type == "TransponderInfo":
+				return self.createTransponderInfo(fedata, feraw, info)
 
-		if self.type == "PIDInfo":
-			return self.createPIDInfo(info)
+			if self.type == "TransponderFrequency":
+				return self.createFrequency(feraw)
 
-		if self.type == "ServiceRef":
-			return self.createServiceRef(info)
+			if self.type == "TransponderSymbolRate":
+				return self.createSymbolRate(fedata, feraw)
 
-		if not feraw:
-			return ""
+			if self.type == "TransponderPolarization":
+				return self.createPolarization(fedata)
 
-		if self.type == "TransponderInfo":
-			return self.createTransponderInfo(fedata, feraw, info)
+			if self.type == "TransponderFEC":
+				return self.createFEC(fedata, feraw)
 
-		if self.type == "TransponderFrequency":
-			return self.createFrequency(feraw)
+			if self.type == "TransponderModulation":
+				return self.createModulation(fedata)
 
-		if self.type == "TransponderSymbolRate":
-			return self.createSymbolRate(fedata, feraw)
+			if self.type == "OrbitalPosition":
+				return self.createOrbPos(feraw)
 
-		if self.type == "TransponderPolarization":
-			return self.createPolarization(fedata)
+			if self.type == "TunerType":
+				return self.createTunerType(feraw)
 
-		if self.type == "TransponderFEC":
-			return self.createFEC(fedata, feraw)
+			if self.type == "TunerSystem":
+				return self.createTunerSystem(fedata)
 
-		if self.type == "TransponderModulation":
-			return self.createModulation(fedata)
+			if self.type == "OrbitalPositionOrTunerSystem":
+				return self.createOrbPosOrTunerSystem(fedata, feraw)
 
-		if self.type == "OrbitalPosition":
-			return self.createOrbPos(feraw)
+			if self.type == "TerrestrialChannelNumber":
+				return self.createChannelNumber(fedata, feraw)
 
-		if self.type == "TunerType":
-			return self.createTunerType(feraw)
+			if self.type == "TransponderInfoMisPls":
+				return self.createMisPls(fedata)
 
-		if self.type == "TunerSystem":
-			return self.createTunerSystem(fedata)
-
-		if self.type == "OrbitalPositionOrTunerSystem":
-			return self.createOrbPosOrTunerSystem(fedata, feraw)
-
-		if self.type == "TerrestrialChannelNumber":
-			return self.createChannelNumber(fedata, feraw)
-
-		return _("invalid type")
+			return _("invalid type")
+		except:
+			return "FTA"
 
 	text = property(getText)
 
@@ -860,33 +486,35 @@ class MMPliExtraInfo(Poll, Converter, object):
 
 		if request_caid is None:
 			return False
+		try:
+			if info.getInfo(iServiceInformation.sIsCrypted) != 1:
+				return False
 
-		if info.getInfo(iServiceInformation.sIsCrypted) != 1:
+			data = self.ecmdata.getEcmData()
+
+			if data is None:
+				return False
+
+			current_caid = data[1]
+
+			available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
+
+			for caid_entry in caid_data:
+				if caid_entry[3] == request_caid:
+					if request_selected:
+						if int(caid_entry[0], 16) <= int(current_caid, 16) <= int(caid_entry[1], 16):
+							return True
+					else: # request available
+						try:
+							for caid in available_caids:
+								if int(caid_entry[0], 16) <= caid <= int(caid_entry[1], 16):
+									return True
+						except:
+							pass
+
 			return False
-
-		data = self.ecmdata.getEcmData()
-
-		if data is None:
+		except:
 			return False
-
-		current_caid	= data[1]
-
-		available_caids = info.getInfoObject(iServiceInformation.sCAIDs)
-
-		for caid_entry in caid_data:
-			if caid_entry[3] == request_caid:
-				if request_selected:
-					if int(caid_entry[0], 16) <= int(current_caid, 16) <= int(caid_entry[1], 16):
-						return True
-				else: # request available
-					try:
-						for caid in available_caids:
-							if int(caid_entry[0], 16) <= caid <= int(caid_entry[1], 16):
-								return True
-					except:
-						pass
-
-		return False
 
 	boolean = property(getBool)
 
