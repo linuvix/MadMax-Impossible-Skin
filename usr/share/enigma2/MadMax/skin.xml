@@ -557,7 +557,7 @@
 		<widget noWrap="1" backgroundColor="background" font="Regular; 22" render="Label" position="30,120" size="430,39" source="session.OAWeather" zPosition="1" halign="left" transparent="1" foregroundColor="white">
 			<convert type="OAWeather">temperature_text,current</convert>
 		</widget>
-		<widget noWrap="1" backgroundColor="background" font="Regular; 36" render="Label" position="140,60" size="150,43" source="session.OAWeather" transparent="1" zPosition="1" halign="left" foregroundColor="ltbluette" text="-- `C" valign="top">
+		<widget noWrap="1" backgroundColor="background" font="Regular; 36" render="Label" position="140,60" size="150,43" source="session.OAWeather" transparent="1" zPosition="1" halign="left" foregroundColor="ltbluette"  valign="top">
 			<convert type="OAWeather">temperature_current</convert>
 		</widget>
 		<widget noWrap="1" backgroundColor="background" font="Regular; 25" render="Label" foregroundColor="ltbluette" position="30,10" size="400,60" source="session.OAWeather" zPosition="1" valign="top" halign="left" transparent="1">
